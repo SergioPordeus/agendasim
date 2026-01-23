@@ -9,7 +9,7 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css">
         <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js" defer></script>
-        <script src="https://rawgit.com/bbecquet/Leaflet.RotatedMarker/master/leaflet.rotatedMarker.js" defer></script>
+        <script src="https://cdn.jsdelivr.net/gh/bbecquet/Leaflet.RotatedMarker@master/leaflet.rotatedMarker.js" defer></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
         <script src="script/script.js" defer></script>
     </head>
@@ -142,9 +142,9 @@
                                 <div class="coordinate-group">
                                     <label for="longitude">Longitude</label>
                                     <div class="coordinate-inputs">
-                                        <input type="number" id="lon-degrees" name="lon-degrees" min="000" max="180" 
+                                        <input type="number" id="lon-degrees" name="lon-degrees" min="0" max="180" 
                                                placeholder="Graus">
-                                        <input type="number" id="lon-minutes" name="lon-minutes" min="000" max="59" 
+                                        <input type="number" id="lon-minutes" name="lon-minutes" min="0" max="59" 
                                                placeholder="Min">
                                         <input type="number" id="lon-seconds" name="lon-seconds" min="0" max="59" 
                                                placeholder="Seg">

@@ -1,0 +1,155 @@
+═══════════════════════════════════════════════════════════════════
+   🔧 SOLUÇÃO: SEÇÃO "POSIÇÃO INICIAL DO SUBMARINO" NÃO APARECE
+═══════════════════════════════════════════════════════════════════
+
+✅ CONFIRMADO: A seção ESTÁ NO CÓDIGO!
+❌ PROBLEMA: Navegador está usando versão antiga em cache
+
+═══════════════════════════════════════════════════════════════════
+🚀 SOLUÇÃO RÁPIDA (ESCOLHA UMA)
+═══════════════════════════════════════════════════════════════════
+
+MÉTODO 1: Recarregar com Cache Limpo (MAIS RÁPIDO)
+---------------------------------------------------
+1. Abra: http://localhost:8000/index.html
+2. Pressione: Ctrl + Shift + R (ou Ctrl + F5)
+3. A página recarrega SEM usar cache
+4. Pronto! A seção deve aparecer
+
+MÉTODO 2: Limpar Cache do Navegador (MAIS COMPLETO)
+----------------------------------------------------
+1. Pressione F12 (abre ferramentas de desenvolvedor)
+2. Clique com botão DIREITO no ícone de atualizar (↻)
+3. Selecione "Limpar cache e recarregar forçado"
+4. Pronto!
+
+MÉTODO 3: Modo Anônimo/Privado (SEM CACHE)
+-------------------------------------------
+1. Abra uma janela anônima/privada
+   Chrome: Ctrl + Shift + N
+   Firefox: Ctrl + Shift + P
+   Edge: Ctrl + Shift + N
+2. Acesse: http://localhost:8000/index.html
+3. Veja a versão mais recente
+
+═══════════════════════════════════════════════════════════════════
+📍 ONDE ENCONTRAR A SEÇÃO
+═══════════════════════════════════════════════════════════════════
+
+A seção "Posição Inicial do Submarino" está localizada em:
+
+CONFIGURAÇÃO DO CENÁRIO
+  └─ Tipo de Cenário
+  └─ Nível de Dificuldade
+  └─ 🎯 POSIÇÃO INICIAL DO SUBMARINO ← AQUI!
+       • Latitude do Submarino
+       • Longitude do Submarino  
+       • Rumo do Submarino (graus)
+       • Profundidade (metros)
+  └─ Latitude Central do Cenário
+  └─ Longitude Central do Cenário
+  └─ Condições Ambientais
+
+═══════════════════════════════════════════════════════════════════
+✅ VERIFICAÇÃO
+═══════════════════════════════════════════════════════════════════
+
+Após recarregar, você deve ver:
+
+┌─────────────────────────────────────────────┐
+│ Configuração do Cenário                     │
+├─────────────────────────────────────────────┤
+│ Tipo de Cenário: [Selecione...]            │
+│ Nível de Dificuldade: [Selecione...]       │
+│                                              │
+│ ┌─────────────────────────────────────────┐ │
+│ │ Posição Inicial do Submarino            │ │
+│ ├─────────────────────────────────────────┤ │
+│ │ Latitude do Submarino: *  [-23.0000]   │ │
+│ │ Longitude do Submarino: * [-43.0000]   │ │
+│ │ Rumo do Submarino (graus): * [0]       │ │
+│ │ Profundidade (metros): [20]            │ │
+│ ├─────────────────────────────────────────┤ │
+│ │ [🎯 Atualizar Submarino no Mapa]       │ │
+│ └─────────────────────────────────────────┘ │
+│                                              │
+│ Latitude Central do Cenário: [-23.0000]    │
+│ Longitude Central do Cenário: [-43.0000]   │
+└─────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════
+🔍 AINDA NÃO APARECE?
+═══════════════════════════════════════════════════════════════════
+
+Se AINDA NÃO aparecer após limpar o cache:
+
+1. Verifique se está acessando a URL correta:
+   http://localhost:8000/index.html
+
+2. NÃO é index3.html (arquivo antigo)
+   NÃO é teste.html (arquivo de teste)
+
+3. Feche TODAS as abas com localhost:8000
+4. Reabra uma nova aba
+5. Acesse: http://localhost:8000/index.html
+
+═══════════════════════════════════════════════════════════════════
+📝 CAMPOS DA SEÇÃO
+═══════════════════════════════════════════════════════════════════
+
+Quando aparecer, você verá estes campos:
+
+1. Latitude do Submarino *
+   └─ Valor padrão: -23.0000
+   └─ Campo numérico com decimais
+
+2. Longitude do Submarino *
+   └─ Valor padrão: -43.0000
+   └─ Campo numérico com decimais
+
+3. Rumo do Submarino (graus) *
+   └─ Valor padrão: 0
+   └─ Aceita valores de 0 a 359
+   └─ Placeholder: "000 - 359"
+
+4. Profundidade (metros)
+   └─ Valor padrão: 20
+   └─ Campo opcional
+   └─ Placeholder: "Profundidade em metros"
+
+5. Botão: 🎯 Atualizar Submarino no Mapa
+   └─ Aparece automaticamente quando a página carrega
+   └─ Localizado abaixo dos campos
+
+═══════════════════════════════════════════════════════════════════
+🎯 ATALHOS DE TECLADO
+═══════════════════════════════════════════════════════════════════
+
+Windows/Linux:
+  Ctrl + Shift + R  → Recarregar sem cache
+  Ctrl + F5         → Recarregar forçado
+  Ctrl + Shift + N  → Modo anônimo (Chrome/Edge)
+  Ctrl + Shift + P  → Modo privado (Firefox)
+
+Mac:
+  Cmd + Shift + R   → Recarregar sem cache
+  Cmd + Shift + N   → Modo anônimo
+
+═══════════════════════════════════════════════════════════════════
+✅ RESUMO
+═══════════════════════════════════════════════════════════════════
+
+PASSO A PASSO:
+
+1. ✅ Código está correto (confirmado!)
+2. ⚠️ Problema é cache do navegador
+3. 🔧 Solução: Ctrl + Shift + R
+4. 🎯 Resultado: Seção aparecerá!
+
+═══════════════════════════════════════════════════════════════════
+
+Depois de limpar o cache, a seção "Posição Inicial do Submarino"
+vai aparecer logo após "Nível de Dificuldade" e antes de 
+"Condições Ambientais".
+
+═══════════════════════════════════════════════════════════════════

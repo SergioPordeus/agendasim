@@ -1,18 +1,20 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agendamento do Simulador de Submarinos MB</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-    
+
 
 </head>
+
 <body>
     <div class="container">
         <!-- Todo o conteúdo HTML do seu formulário aqui -->
@@ -110,13 +112,42 @@
                         </select>
                     </div>
                 </div>
+
+                <!-- Posição Inicial do Submarino -->
+                <div class="form-section">
+                    <h5>Posição Inicial do Submarino</h5>
+                    <div class="form-row">
+                        <div class="form-column">
+                            <label for="sub-latitude">Latitude do Submarino:<span class="required">*</span></label>
+                            <input type="number" id="sub-latitude" step="0.000001" value="-23.0000" required>
+                        </div>
+                        <div class="form-column">
+                            <label for="sub-longitude">Longitude do Submarino:<span class="required">*</span></label>
+                            <input type="number" id="sub-longitude" step="0.000001" value="-43.0000" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-column">
+                            <label for="sub-rumo">Rumo do Submarino (graus):<span class="required">*</span></label>
+                            <input type="number" id="sub-rumo" min="0" max="359" value="0" required
+                                placeholder="000 - 359">
+                        </div>
+                        <div class="form-column">
+                            <label for="sub-profundidade">Profundidade (metros):</label>
+                            <input type="number" id="sub-profundidade" min="0" value="20"
+                                placeholder="Profundidade em metros">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Área do Cenário -->
                 <div class="form-group">
-                    <label for="latitude">Latitude:</label>
-                    <input type="number" id="latitude" step="0.000001" required>
+                    <label for="latitude">Latitude Central do Cenário:</label>
+                    <input type="number" id="latitude" step="0.000001" value="-23.0000" required>
                 </div>
                 <div class="form-group">
-                    <label for="longitude">Longitude:</label>
-                    <input type="number" id="longitude" step="0.000001" required>
+                    <label for="longitude">Longitude Central do Cenário:</label>
+                    <input type="number" id="longitude" step="0.000001" value="-43.0000" required>
                 </div>
                 <div class="form-section">
                     <h5>Condições Ambientais</h5>
@@ -136,7 +167,7 @@
                                 <option value="OTIMA">Ótima (>10nm)</option>
                                 <option value="BOA">Boa (5-10nm)</option>
                                 <option value="MODERADA">Moderada (2-5nm)</option>
-                                <option value="RESTRITA">Restrita (<2nm)</option>
+                                <option value="RESTRITA">Restrita (<2nm)< /option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -170,11 +201,12 @@
                         </button>
                     </div>
                 </div>
-                
+
 
                 <div class="form-group">
                     <label>Observações do Cenário:</label>
-                    <textarea id="observacoesCenario" rows="4" placeholder="Informações adicionais sobre o cenário..."></textarea>
+                    <textarea id="observacoesCenario" rows="4"
+                        placeholder="Informações adicionais sobre o cenário..."></textarea>
                 </div>
             </div>
 
@@ -183,9 +215,10 @@
                 <button type="button" class="button button-download" onclick="baixarFormulario()">Gerar PDF</button>
             </div>
 
-           
+
         </form>
     </div>
     <script src="script.js"></script>
 </body>
+
 </html>
