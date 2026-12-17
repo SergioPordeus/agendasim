@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste - Sistema de Horários</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f0f2f5;
+        }
+
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #0a3161;
+            border-bottom: 3px solid #0a3161;
+            padding-bottom: 10px;
+        }
+
+        .form-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #0a3161;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        select:disabled {
+            background: #e9ecef;
+            cursor: not-allowed;
+        }
+
+        .status-box {
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            border-left: 4px solid;
+        }
+
+        .status-info {
+            background: #e7f3ff;
+            border-left-color: #2196F3;
+            color: #0d47a1;
+        }
+
+        .status-success {
+            background: #e8f5e9;
+            border-left-color: #4caf50;
+            color: #1b5e20;
+        }
+
+        .status-warning {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+            color: #e65100;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+
+        button {
+            background: #0a3161;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background: #0b4180;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="test-container">
+        <h1>📅 Teste do Sistema de Horários</h1>
+
+        <div class="status-box status-info">
+            <strong>ℹ️ Instruções:</strong><br>
+            1. Selecione uma data no campo abaixo<br>
+            2. Observe o campo de horário ser habilitado automaticamente<br>
+            3. Escolha um horário da lista<br>
+            4. Verifique os resultados na seção de debug
+        </div>
+
+        <div class="form-section">
+            <h3>Formulário de Teste</h3>
+
+            <label for="data">Data do Treinamento: <span style="color: red;">*</span></label>
+            <input type="date" id="data" required>
+
+            <label for="horario">Horário: <span style="color: red;">*</span></label>
+            <select id="horario" required>
+                <option value="">Primeiro selecione uma data</option>
+            </select>
+
+            <div id="status-display"></div>
+        </div>
+
+        <div class="form-section">
+            <h3>Ações de Teste</h3>
+            <button onclick="verificarEstado()">🔍 Verificar Estado</button>
+            <button onclick="mostrarSelecionado()">📋 Mostrar Selecionado</button>
+            <button onclick="limparFormulario()">🗑️ Limpar Formulário</button>
+        </div>
+
+        <div class="result" id="debug-output"></div>
+    </div>
+
+    <!-- Incluir o script principal -->
+    <script src="script.js"></script>
+
+    <script>
+        const debugOutput = document.getElementById('debug-output');
+        const statusDisplay = document.getElementById('status-display');
+
+        function log(message, emoji = '•') {
+            const timestamp = new Date().toLocaleTimeString();
+            debugOutput.innerHTML += `<div>${emoji} [${timestamp}] ${message}</div>`;
+            debugOutput.scrollTop = debugOutput.scrollHeight;
+        }
+
+        function clearLog() {
+            debugOutput.innerHTML = '';
+        }
+
+        function verificarEstado() {
+            clearLog();
+            log('═══ VERIFICAÇÃO DE ESTADO ═══', '🔍');
+
+            const dataInput = document.getElementById('data');
+            const horarioSelect = document.getElementById('horario');
+
+            log(`Data selecionada: ${dataInput.value || '(nenhuma)'}`);
+            log(`Campo de data - min: ${dataInput.getAttribute('min') || 'não definido'}`);
+            log(`Campo de horário - disabled: ${horarioSelect.disabled}`);
+            log(`Número de opções de horário: ${horarioSelect.options.length}`);
+
+            if (horarioSelect.options.length > 0) {
+                log('Opções disponíveis:', '📋');
+                for (let i = 0; i < horarioSelect.options.length; i++) {
+                    const option = horarioSelect.options[i];
+                    log(`  ${i + 1}. "${option.text}" (valor: "${option.value}")`, '  →');
+                }
+            }
+
+            log('═══════════════════════', '✓');
+        }
+
+        function mostrarSelecionado() {
+            clearLog();
+            log('═══ VALORES SELECIONADOS ═══', '📋');
+
+            const dataInput = document.getElementById('data');
+            const horarioSelect = document.getElementById('horario');
+
+            const data = dataInput.value;
+            const horario = horarioSelect.value;
+
+            if (!data) {
+                log('⚠️ Nenhuma data selecionada', '⚠️');
+            } else {
+                log(`✅ Data: ${data}`, '📅');
+            }
+
+            if (!horario) {
+                log('⚠️ Nenhum horário selecionado', '⚠️');
+            } else {
+                log(`✅ Horário: ${horario}`, '🕐');
+            }
+
+            if (data && horario) {
+                log('═══════════════════════', '');
+                log('RESULTADO FINAL:', '✓');
+                log(`Agendamento para: ${data} às ${horario}`, '📌');
+            }
+
+            log('═══════════════════════', '✓');
+        }
+
+        function limparFormulario() {
+            clearLog();
+            document.getElementById('data').value = '';
+            document.getElementById('horario').innerHTML = '<option value="">Primeiro selecione uma data</option>';
+            document.getElementById('horario').disabled = true;
+            statusDisplay.innerHTML = '';
+            log('Formulário limpo', '🗑️');
+        }
+
+        // Monitorar mudanças
+        document.getElementById('data').addEventListener('change', function () {
+            clearLog();
+            log(`Data alterada para: ${this.value}`, '📅');
+            log('Aguardando atualização de horários...', '⏳');
+
+            setTimeout(() => {
+                const horarioSelect = document.getElementById('horario');
+                log(`Horários atualizados! Total: ${horarioSelect.options.length} opções`, '✅');
+
+                if (horarioSelect.disabled) {
+                    statusDisplay.innerHTML = '<div class="status-box status-warning">⚠️ Campo de horário ainda está desabilitado!</div>';
+                } else {
+                    statusDisplay.innerHTML = '<div class="status-box status-success">✅ Campo de horário habilitado com sucesso!</div>';
+                }
+            }, 100);
+        });
+
+        document.getElementById('horario').addEventListener('change', function () {
+            log(`Horário selecionado: ${this.value}`, '🕐');
+        });
+
+        // Log inicial
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                clearLog();
+                log('═══ SISTEMA DE HORÁRIOS - TESTE ═══', '🧪');
+                log('Sistema inicializado', '✓');
+                log('Aguardando seleção de data...', 'ℹ️');
+                log('═══════════════════════', '');
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>

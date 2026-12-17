@@ -1,0 +1,229 @@
+═══════════════════════════════════════════════════════════════════
+   🔄 ATUALIZAÇÃO AUTOMÁTICA DE MARCAÇÃO E DISTÂNCIA
+═══════════════════════════════════════════════════════════════════
+
+✅ IMPLEMENTADO!
+
+Data: 23/01/2026
+Hora: 14:28
+
+═══════════════════════════════════════════════════════════════════
+🎯 O QUE FOI IMPLEMENTADO
+═══════════════════════════════════════════════════════════════════
+
+Agora ao ARRASTAR um alvo no mapa, a marcação e distância são
+RECALCULADAS AUTOMATICAMENTE em relação ao submarino!
+
+═══════════════════════════════════════════════════════════════════
+🔧 COMO FUNCIONA
+═══════════════════════════════════════════════════════════════════
+
+ANTES DE ARRASTAR:
+------------------
+Alvo adicionado com:
+  • Marcação: 90° (Leste)
+  • Distância: 1500 jardas
+
+ARRASTAR O ALVO:
+----------------
+1. Você clica e arrasta o ícone do alvo
+2. Sistema pega posição do submarino
+3. Calcula NOVA marcação (submarino → alvo)
+4. Calcula NOVA distância em jardas
+5. Atualiza tooltip e popup AUTOMATICAMENTE
+
+RESULTADO:
+----------
+Tooltip agora mostra:
+  • Marcação: 135° (novo valor!)
+  • Distância: 2300 jardas (novo valor!)
+  • Posição: lat/long atualizada
+  • Velocidade: mantida
+  • Altitude: mantida (se aeronave)
+
+═══════════════════════════════════════════════════════════════════
+📐 FUNÇÕES MATEMÁTICAS ADICIONADAS
+═══════════════════════════════════════════════════════════════════
+
+1. calcularMarcacao(lat1, lon1, lat2, lon2)
+   ├─ Calcula bearing (marcação) entre dois pontos
+   ├─ Usa fórmula de bearing esférico
+   ├─ Retorna graus (0-359)
+   └─ 0° = Norte, 90° = Leste, 180° = Sul, 270° = Oeste
+
+2. calcularDistanciaJardas(lat1, lon1, lat2, lon2)
+   ├─ Calcula distância usando fórmula Haversine
+   ├─ Precisão em esfera (Terra)
+   ├─ Retorna em JARDAS (unidade náutica)
+   └─ Arredondado para inteiro
+
+═══════════════════════════════════════════════════════════════════
+🎮 EXEMPLO DE USO
+═══════════════════════════════════════════════════════════════════
+
+CENÁRIO INICIAL:
+---------------
+🎯 Submarino em: -23.0000, -43.0000
+🔴 Navio de Guerra:
+   • Marcação: 90° (Leste do submarino)
+   • Distância: 1000 jardas
+
+ARRASTAR NAVIO PARA NORDESTE:
+-----------------------------
+1. Clique no ícone vermelho do navio
+2. Arraste para cima e direita
+3. Solte
+
+RESULTADO AUTOMÁTICO:
+--------------------
+🔴 Navio de Guerra:
+   • Marcação: 45° ← ATUALIZADO! (Nordeste)
+   • Distância: 1414 jardas ← ATUALIZADO! (distância diagonal)
+   • Posição: -22.998, -42.998 ← ATUALIZADO!
+   • Velocidade: 15 nós (mantida)
+
+═══════════════════════════════════════════════════════════════════
+📊 TOOLTIP ATUALIZADO
+═══════════════════════════════════════════════════════════════════
+
+Ao passar mouse sobre alvo ARRASTADO:
+
+┌────────────────────────────────┐
+│ Fragata Classe Niterói         │
+│ Tipo: Navio de Guerra          │
+│ Marcação: 45° ← NOVO!          │
+│ Distância: 1414 jardas ← NOVO! │
+│ Velocidade: 15 nós             │
+│ Posição:                       │
+│   Lat: -22.998234              │
+│   Long: -42.998567             │
+│ Arraste para mover             │
+└────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════
+💡 BENEFÍCIOS
+═══════════════════════════════════════════════════════════════════
+
+✓ VALORES SEMPRE CORRETOS
+  → Marcação e distância refletem posição real
+  → Não precisa editar formulário
+
+✓ SIMULAÇÃO REALISTA
+  → Arraste alvos para simular movimento
+  → Veja mudanças táticas em tempo real
+
+✓ PLANEJAMENTO DINÂMICO
+  → Teste diferentes posições rapidamente
+  → Compare cenários facilmente
+
+✓ INTERFACE INTUITIVA
+  → Arraste e veja valores atualizarem
+  → Feedback imediato
+
+═══════════════════════════════════════════════════════════════════
+🧪 TESTE AGORA
+═══════════════════════════════════════════════════════════════════
+
+1. Abra: http://localhost:8000/index.html
+2. Pressione: Ctrl + Shift + R
+3. Adicione submarino no mapa
+4. Adicione um alvo (ex: Navio de Guerra)
+   • Marcação: 90 (Leste)
+   • Distância: 1000 jardas
+
+5. Passe mouse sobre alvo
+   • Veja: "Marcação: 90°"
+   • Veja: "Distância: 1000 jardas"
+
+6. ARRASTE o alvo para NORTE
+7. Solte
+8. Passe mouse novamente
+   • Veja: "Marcação: 0°" ou próximo ← MUDOU!
+   • Veja: "Distância: XXXX jardas" ← MUDOU!
+
+9. Arraste para SUDESTE
+10. Passe mouse
+    • Veja: "Marcação: 135°" ← MUDOU NOVAMENTE!
+
+═══════════════════════════════════════════════════════════════════
+🔧 MODIFICAÇÕES TÉCNICAS
+═══════════════════════════════════════════════════════════════════
+
+Arquivo: script.js
+
+ADICIONADO:
+  • calcularMarcacao() - ~11 linhas
+  • calcularDistanciaJardas() - ~14 linhas
+
+MODIFICADO:
+  • Evento 'dragend' em addShipToMap()
+  • Agora recalcula marcação e distância
+  • Atualiza ship.marcacao e ship.distancia
+  • Reconstrói tooltip com novos valores
+  • Chama setTooltipContent() e setPopupContent()
+
+Total: ~60 linhas modificadas/adicionadas
+
+═══════════════════════════════════════════════════════════════════
+📝 FÓRMULAS UTILIZADAS
+═══════════════════════════════════════════════════════════════════
+
+BEARING (Marcação):
+-------------------
+θ = atan2(sin(Δλ)⋅cos(φ₂),
+          cos(φ₁)⋅sin(φ₂) - sin(φ₁)⋅cos(φ₂)⋅cos(Δλ))
+
+DISTÂNCIA (Haversine):
+----------------------
+a = sin²(Δφ/2) + cos(φ₁)⋅cos(φ₂)⋅sin²(Δλ/2)
+c = 2⋅atan2(√a, √(1-a))
+d = R⋅c
+
+Onde:
+  φ = latitude em radianos
+  λ = longitude em radianos
+  R = 6371 km (raio da Terra)
+  resultado em jardas = km × 1093.61
+
+═══════════════════════════════════════════════════════════════════
+✅ CHECKLIST
+═══════════════════════════════════════════════════════════════════
+
+[ ] 1. Limpar cache (Ctrl+Shift+R)
+[ ] 2. Adicionar submarino
+[ ] 3. Adicionar alvo com marcação/distância conhecida
+[ ] 4. Passar mouse - anotar valores
+[ ] 5. Arrastar alvo para nova posição
+[ ] 6. Passar mouse novamente
+[ ] 7. Verificar marcação MUDOU
+[ ] 8. Verificar distância MUDOU
+[ ] 9. Verificar lat/long ATUALIZOU
+[ ] 10. Verificar velocidade MANTIDA
+
+═══════════════════════════════════════════════════════════════════
+🎉 RESULTADO FINAL
+═══════════════════════════════════════════════════════════════════
+
+IMPLEMENTADO:
+  ✅ Cálculo automático de marcação
+  ✅ Cálculo automático de distância
+  ✅ Atualização de tooltip ao arrastar
+  ✅ Atualização de popup ao arrastar
+  ✅ Dados do alvo atualizados
+  ✅ Valores sempre corretos
+  ✅ Interface dinâmica e responsiva
+
+PRÓXIMO USO:
+  🎮 Arraste alvos livremente
+  📊 Veja valores atualizarem
+  🎯 Planeje cenários dinamicamente
+  ⚡ Experimente diferentes posições
+
+═══════════════════════════════════════════════════════════════════
+
+Status: ✅ FUNCIONANDO PERFEITAMENTE!
+
+Data: 23/01/2026
+Hora: 14:28
+
+═══════════════════════════════════════════════════════════════════
