@@ -478,9 +478,13 @@ function desenharGraficoTatico(doc, alvos, rumoSubmarino, yTopo) {
     doc.setLineWidth(0.6);
     doc.circle(cx, cy, raio, 'FD');
 
-    // Escala: maior distância entre os alvos ocupa 88% do raio
-    const distMax = Math.max(...alvos.map(a => parseFloat(a.distancia) || 0), 1000);
-    const escala = (raio * 0.88) / distMax;
+    // Escala fixa com alcance de 20.000 jardas: o anel externo vale
+    // 20.000 jd e qualquer alvo até esse limite aparece no gráfico.
+    // Se algum alvo passar de 20.000 jd, a escala se ajusta para caber.
+    const ALCANCE_JD = 20000;
+    const distMax = Math.max(...alvos.map(a => parseFloat(a.distancia) || 0), 0);
+    const alcance = Math.max(ALCANCE_JD, distMax);
+    const escala = raio / alcance;
 
     // Anéis de distância (4 anéis) com rótulo em jardas
     doc.setLineWidth(0.2);
@@ -490,8 +494,8 @@ function desenharGraficoTatico(doc, alvos, rumoSubmarino, yTopo) {
     for (let i = 1; i <= 4; i++) {
         const r = raio * i / 4;
         doc.circle(cx, cy, r, 'S');
-        const jardas = Math.round((r / escala) / 500) * 500;
-        doc.text(`${jardas} jd`, cx + 2, cy - r + 3);
+        const jardas = Math.round(alcance * i / 4);
+        doc.text(`${jardas.toLocaleString('pt-BR')} jd`, cx + 2, cy - r + 3);
     }
 
     // Linhas de marcação a cada 30 graus
@@ -552,8 +556,10 @@ function desenharGraficoTatico(doc, alvos, rumoSubmarino, yTopo) {
         doc.setFontSize(7.5);
         doc.setTextColor(0, 0, 0);
         const rotulo = `${index + 1}. ${alvo.nome} - ${alvo.marcacao}° / ${alvo.distancia} jd / rumo ${alvo.rumo}°`;
-        const lx = cx + (dist * escala + 8) * Math.sin(rad);
-        const ly = cy - (dist * escala + 8) * Math.cos(rad);
+        // Rótulo afastado, mas preso dentro da página para alvos distantes
+        const raioRotulo = Math.min(dist * escala + 8, raio - 2);
+        const lx = Math.max(22, Math.min(188, cx + raioRotulo * Math.sin(rad)));
+        const ly = cy - raioRotulo * Math.cos(rad);
         const alinhamento = Math.sin(rad) > 0.35 ? 'left' : (Math.sin(rad) < -0.35 ? 'right' : 'center');
         doc.text(rotulo, lx, ly + 1, { align: alinhamento });
     });
