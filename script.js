@@ -426,7 +426,8 @@ function coletarDadosNavios() {
                 nome: opcaoNome,
                 marcacao: card.querySelector('.marcacao').value,
                 distancia: card.querySelector('.distancia').value,
-                velocidade: card.querySelector('.velocidade').value
+                velocidade: card.querySelector('.velocidade').value,
+                rumo: card.querySelector('.rumo-alvo')?.value || '0'
             };
 
             if (tipo === 'aeronave') {
@@ -529,10 +530,28 @@ function desenharGraficoTatico(doc, alvos, rumoSubmarino, yTopo) {
         doc.setTextColor(...azulMarinha);
         doc.text(String(index + 1), x, y + 1.2, { align: 'center' });
 
+        // Seta de rumo de navegação do alvo, saindo do marcador
+        const rumoAlvo = parseFloat(alvo.rumo) || 0;
+        const ra = rumoAlvo * Math.PI / 180;
+        const sx = Math.sin(ra), sy = -Math.cos(ra);
+        const inicioX = x + 5 * sx, inicioY = y + 5 * sy;
+        const pontaX = x + 13 * sx, pontaY = y + 13 * sy;
+        doc.setDrawColor(...verdeBrasil);
+        doc.setLineWidth(0.7);
+        doc.line(inicioX, inicioY, pontaX, pontaY);
+        const asa = 2.6;
+        doc.setFillColor(...verdeBrasil);
+        doc.triangle(
+            pontaX, pontaY,
+            pontaX - asa * Math.sin(ra - 0.45), pontaY + asa * Math.cos(ra - 0.45),
+            pontaX - asa * Math.sin(ra + 0.45), pontaY + asa * Math.cos(ra + 0.45),
+            'F'
+        );
+
         // Rótulo afastado radialmente do centro, para não encavalar perto do submarino
         doc.setFontSize(7.5);
         doc.setTextColor(0, 0, 0);
-        const rotulo = `${index + 1}. ${alvo.nome} - ${alvo.marcacao}° / ${alvo.distancia} jd`;
+        const rotulo = `${index + 1}. ${alvo.nome} - ${alvo.marcacao}° / ${alvo.distancia} jd / rumo ${alvo.rumo}°`;
         const lx = cx + (dist * escala + 8) * Math.sin(rad);
         const ly = cy - (dist * escala + 8) * Math.cos(rad);
         const alinhamento = Math.sin(rad) > 0.35 ? 'left' : (Math.sin(rad) < -0.35 ? 'right' : 'center');
@@ -629,7 +648,7 @@ function baixarFormulario() {
     if (alvosSelecionados.length > 0) {
         alvosSelecionados.forEach((alvo, index) => {
             doc.text(`${index + 1}. ${alvo.nome} (${alvo.tipo})`, 20, y); y += 7;
-            doc.text(`   Marcação: ${alvo.marcacao}°, Distância: ${alvo.distancia} jardas, Velocidade: ${alvo.velocidade} nós`, 25, y);
+            doc.text(`   Marcação: ${alvo.marcacao}°, Distância: ${alvo.distancia} jardas, Velocidade: ${alvo.velocidade} nós, Rumo: ${alvo.rumo}°`, 25, y);
             if (alvo.altitude) {
                 y += 7;
                 doc.text(`   Altitude: ${alvo.altitude} pés`, 25, y);
