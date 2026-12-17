@@ -915,6 +915,16 @@ function addShipToMap(map, ship) {
             ship.distancia = novaDistancia;
         }
 
+        // Atualizar os campos do cartão do alvo, para o PDF sair com a
+        // marcação e a distância da posição arrastada no mapa
+        const cardAlvo = document.getElementById(`navio-${id}`);
+        if (cardAlvo) {
+            const campoMarcacao = cardAlvo.querySelector('.marcacao');
+            const campoDistancia = cardAlvo.querySelector('.distancia');
+            if (campoMarcacao) campoMarcacao.value = novaMarcacao;
+            if (campoDistancia) campoDistancia.value = novaDistancia;
+        }
+
         // Criar novo conteúdo do tooltip com valores atualizados
         let novoTooltipContent = `<div style="font-family: Arial; font-size: 12px;">
             <strong style="font-size: 14px; color: ${coresAlvos[tipoAlvo] || '#0a3161'};">${nome}</strong><br>
@@ -1070,6 +1080,7 @@ class ShipMapManager {
         const self = this;
         this.submarine.on('dragend', function () {
             self.updateDistanceLines();
+            self.atualizarAlvosAposArrasteSubmarino();
         });
 
         // Centralizar mapa no submarino
@@ -1091,6 +1102,27 @@ class ShipMapManager {
             };
         }
         return null;
+    }
+
+    // Recalcular marcação e distância de todos os alvos quando o
+    // submarino é arrastado, atualizando dados e campos dos cartões
+    atualizarAlvosAposArrasteSubmarino() {
+        if (!this.submarine) return;
+        const subPos = this.submarine.getLatLng();
+        this.ships.forEach((ship, shipId) => {
+            const pos = ship.marker.getLatLng();
+            const novaMarcacao = calcularMarcacao(subPos.lat, subPos.lng, pos.lat, pos.lng);
+            const novaDistancia = calcularDistanciaJardas(subPos.lat, subPos.lng, pos.lat, pos.lng);
+            ship.data.marcacao = novaMarcacao;
+            ship.data.distancia = novaDistancia;
+            const card = document.getElementById(`navio-${shipId}`);
+            if (card) {
+                const campoMarcacao = card.querySelector('.marcacao');
+                const campoDistancia = card.querySelector('.distancia');
+                if (campoMarcacao) campoMarcacao.value = novaMarcacao;
+                if (campoDistancia) campoDistancia.value = novaDistancia;
+            }
+        });
     }
 
     // Adicionar novo navio
