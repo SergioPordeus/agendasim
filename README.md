@@ -63,3 +63,7 @@ agendasim/
 **Sérgio Pordeus** — Técnico em Eletrônica da Marinha do Brasil, com experiência em manutenção e operação de simuladores de submarinos da classe Riachuelo, em transição para a área de Cloud e infraestrutura.
 
 - GitHub: [@SergioPordeus](https://github.com/SergioPordeus)
+
+## Direitos autorais
+
+Copyright © 2026 Sergio Ricardo Pordeus Pereira. Todos os direitos reservados. Este é um projeto piloto protegido pela Lei nº 9.609/1998 (Lei do Software); o acesso público ao repositório é apenas para demonstração e avaliação, sem licença de uso, cópia ou exploração. Veja o arquivo [LICENSE](LICENSE).
