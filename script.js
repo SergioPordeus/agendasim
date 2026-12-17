@@ -529,11 +529,14 @@ function desenharGraficoTatico(doc, alvos, rumoSubmarino, yTopo) {
         doc.setTextColor(...azulMarinha);
         doc.text(String(index + 1), x, y + 1.2, { align: 'center' });
 
+        // Rótulo afastado radialmente do centro, para não encavalar perto do submarino
         doc.setFontSize(7.5);
         doc.setTextColor(0, 0, 0);
         const rotulo = `${index + 1}. ${alvo.nome} - ${alvo.marcacao}° / ${alvo.distancia} jd`;
-        const alinharDireita = x > cx + 10;
-        doc.text(rotulo, alinharDireita ? x - 6 : x + 6, y + 1, { align: alinharDireita ? 'right' : 'left' });
+        const lx = cx + (dist * escala + 8) * Math.sin(rad);
+        const ly = cy - (dist * escala + 8) * Math.cos(rad);
+        const alinhamento = Math.sin(rad) > 0.35 ? 'left' : (Math.sin(rad) < -0.35 ? 'right' : 'center');
+        doc.text(rotulo, lx, ly + 1, { align: alinhamento });
     });
 
     // Submarino centralizado, seta orientada pelo rumo
