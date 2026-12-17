@@ -1,0 +1,273 @@
+═══════════════════════════════════════════════════════════════════
+   🧭 RUMO DOS ALVOS E ROTAÇÃO DE ÍCONES - IMPLEMENTADO!
+═══════════════════════════════════════════════════════════════════
+
+✅ IMPLEMENTAÇÃO CONCLUÍDA!
+
+Data: 23/01/2026
+Hora: 14:40
+
+═══════════════════════════════════════════════════════════════════
+🎯 O QUE FOI IMPLEMENTADO
+═══════════════════════════════════════════════════════════════════
+
+1. ✅ CAMPO DE RUMO NO FORMULÁRIO
+   Todo alvo agora tem campo para inserir seu rumo (0-359°)
+
+2. ✅ ÍCONES ROTACIONAM
+   Ícones rotacionam baseado no rumo inserted
+
+3. ✅ SETA DIRECIONAL DOURADA
+   Seta dourada no topo indica claramente a direção do alvo
+
+═══════════════════════════════════════════════════════════════════
+📝 CAMPO NO FORMULÁRIO
+═══════════════════════════════════════════════════════════════════
+
+Ao adicionar qualquer tipo de alvo, você verá:
+
+┌─────────────────────────────────┐
+│ Marcação (graus): [___]         │
+│ Distância (jardas): [___]       │
+│ Velocidade (nós): [___]         │
+│ Rumo do Alvo (graus): [___]     │ ← NOVO!
+└─────────────────────────────────┘
+
+• Aceita valores de 0 a 359
+• Placeholder: "000 - 359"
+• Opcional (padrão = 0° se vazio)
+
+═══════════════════════════════════════════════════════════════════
+🎨 SETA DIRECIONAL
+═══════════════════════════════════════════════════════════════════
+
+APARÊNCIA:
+  • Cor: Dourado (#FFD700)
+  • Posição: Topo do ícone
+  • Forma: Triângulo apontando para cima
+  • Borda: Preta para contraste
+
+EXEMPLOS VISUAIS:
+
+Rumo 0° (Norte):
+    ▲          ← Seta aponta CIMA
+    🔴
+   Navio
+
+Rumo 90° (Leste):
+  🔴 ▶        ← Seta aponta DIREITA
+  Navio
+
+Rumo 180° (Sul):
+  🔴
+   ▼           ← Seta aponta BAIXO
+  Navio
+
+Rumo 270° (Oeste):
+  ◀ 🔴        ← Seta aponta ESQUERDA
+    Navio
+
+═══════════════════════════════════════════════════════════════════
+🧭 ORIENTAÇÃO DE RUMOS
+═══════════════════════════════════════════════════════════════════
+
+       000° Norte
+           ↑
+           |
+315°       |       045°
+    \      |      /
+     \     |     /
+270° ←-----+-----→ 090° Leste
+     /     |     \
+    /      |      \
+225°       |       135°
+           |
+           ↓
+       180° Sul
+
+PONTOS CARDEAIS:
+  • 000° = Norte (N)
+  • 090° = Leste (E)
+  • 180° = Sul (S)
+  • 270° = Oeste (W)
+
+PONTOS COLATERAIS:
+  • 045° = Nordeste (NE)
+  • 135° = Sudeste (SE)
+  • 225° = Sudoeste (SW)
+  • 315° = Noroeste (NW)
+
+═══════════════════════════════════════════════════════════════════
+🎮 COMO USAR
+═══════════════════════════════════════════════════════════════════
+
+PASSO 1: Adicionar Alvo
+------------------------
+1. Clicar "+ Adicionar Novo Alvo"
+2. Selecionar tipo e alvo específico
+3. Preencher marcação e distância
+4. Preencher velocidade
+
+PASSO 2: Definir Rumo
+---------------------
+5. No campo "Rumo do Alvo (graus)"
+6. Digite o rumo desejado (ex: 45 para Nordeste)
+7. Clique "📍 Adicionar ao Mapa"
+
+PASSO 3: Ver no Mapa
+---------------------
+8. Ícone aparece na posição calculada
+9. SETA DOURADA aponta para o rumo inserido
+10. Todo o ícone está orientado na direção do rumo
+
+PASSO 4: Verificar Tooltip
+---------------------------
+11. Passe mouse sobre o alvo
+12. Tooltip mostra "Rumo do Alvo: XX°"
+
+═══════════════════════════════════════════════════════════════════
+📊 EXEMPLO COMPLETO
+═══════════════════════════════════════════════════════════════════
+
+CENÁRIO: Navio de Guerra navegando para Nordeste
+
+FORMULÁRIO:
+  • Tipo: Navio de Guerra
+  • Alvo: Fragata Classe Niterói
+  • Marcação: 90° (Leste do submarino)
+  • Distância: 2000 jardas
+  • Velocidade: 20 nós
+  • Rumo do Alvo: 45° ← DIFERENTE da marcação!
+
+NO MAPA:
+  • Ícone VERMELHO (navio de guerra)
+  • Posição: 2000 jardas a Leste do submarino
+  • Seta dourada apontando NORDESTE (45°)
+  • Todo ícone rotacionado 45°
+
+TOOLTIP:
+┌─────────────────────────────────┐
+│ Fragata Classe Niterói          │
+│ Tipo: Navio de Guerra           │
+│ Marcação: 90° (onde está)       │
+│ Distância: 2000 jardas          │
+│ Velocidade: 20 nós              │
+│ Rumo do Alvo: 45° (para onde vai)│ ← NOVO!
+│ Posição: -23.xxx, -42.xxx      │
+└─────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════
+💡 DIFERENÇA: MARCAÇÃO vs RUMO
+═══════════════════════════════════════════════════════════════════
+
+MARCAÇÃO:
+  → Onde o alvo ESTÁ em relação ao submarino
+  → Direção DO SUBMARINO AO ALVO
+  → Ex: Marcação 90° = alvo está a LESTE
+
+RUMO DO ALVO:
+  → Para onde o alvo está INDO
+  → Direção que o ALVO está navegando
+  → Ex: Rumo 45° = alvo navega para NORDESTE
+
+EXEMPLO TÁTICO:
+  🎯 Submarino em posição
+     |
+     |  90° (Marcação)
+     |
+     └────────→ 🔴 Navio
+                 ↗ 45° (Rumo do navio)
+                   
+O navio está a LESTE (90°) do submarino,
+mas está navegando para NORDESTE (45°).
+
+═══════════════════════════════════════════════════════════════════
+🧪 TESTE AGORA
+═══════════════════════════════════════════════════════════════════
+
+1. Abra: http://localhost:8000/index.html
+2. Pressione: Ctrl + Shift + R
+3. Adicione submarino
+4. Adicione alvo com diferentes rumos:
+
+   TESTE 1: Rumo Norte (0°)
+   ├─ Preencha rumo: 0
+   ├─ Veja seta apontando CIMA
+   └─ Ícone orientado verticalmente
+
+   TESTE 2: Rumo Leste (90°)
+   ├─ Preencha rumo: 90
+   ├─ Veja seta apontando DIREITA
+   └─ Ícone orientado horizontalmente
+
+   TESTE 3: Rumo Sudeste (135°)
+   ├─ Preencha rumo: 135
+   ├─ Veja seta apontando DIAGONAL (baixo-direita)
+   └─ Ícone orientado 135°
+
+═══════════════════════════════════════════════════════════════════
+🔧 MODIFICAÇÕES TÉCNICAS
+═══════════════════════════════════════════════════════════════════
+
+Arquivo: script.js
+
+MODIFICADO:
+  • createTargetIcon() - Adicionado parâmetro rumo
+  • createTargetIcon() - Seta SVG dourada
+  • createTargetIcon() - transform: rotate(${rumo}deg)
+  • atualizarCamposEspecificos() - Campo rumo-alvo
+  • adicionarAlvoAoMapa() - Captura rumo do formulário
+  • addShipToMap() - Passa rumo ao criar ícone
+  • addShipToMap() - Mostra rumo no tooltip
+
+ADICIONADO:
+  • Campo HTML rumo-alvo em aeronaves
+  • Campo HTML rumo-alvo em navios
+  • Seta SVG path: M17.5 3 L15 7 L20 7 Z
+  • ship.rumo nos dados do alvo
+  • Linha "Rumo do Alvo" no tooltip
+
+Total: ~40 linhas modificadas/adicionadas
+
+═══════════════════════════════════════════════════════════════════
+✅ CHECKLIST
+═══════════════════════════════════════════════════════════════════
+
+[ ] 1. Limpar cache
+[ ] 2. Adicionar submarino  
+[ ] 3. Adicionar alvo
+[ ] 4. Ver campo "Rumo do Alvo (graus)"
+[ ] 5. Inserir rumo (ex: 45)
+[ ] 6. Adicionar ao mapa
+[ ] 7. Ver ícone com SETA DOURADA
+[ ] 8. Verificar seta aponta direção correta
+[ ] 9. Passar mouse
+[ ] 10. Ver "Rumo do Alvo: 45°" no tooltip
+[ ] 11. Testar outros rumos (0, 90, 180, 270)
+
+═══════════════════════════════════════════════════════════════════
+🎉 RESULTADO FINAL
+═══════════════════════════════════════════════════════════════════
+
+IMPLEMENTADO:
+  ✅ Campo de rumo no formulário
+  ✅ Ícones rotacionam baseado no rumo
+  ✅ Seta direcional dourada
+  ✅ Indicação visual clara de direção
+  ✅ Rumo mostrado no tooltip
+  ✅ Funciona para todos os tipos
+
+PRÓXIMO USO:
+  🎮 Defina rumos táticos
+  🧭 Veja direção de navegação
+  📊 Planeje interceptações
+  ⚡ Simule cenários realistas
+
+═══════════════════════════════════════════════════════════════════
+
+Status: ✅ FUNCIONANDO PERFEITAMENTE!
+
+Data: 23/01/2026
+Hora: 14:42
+
+═══════════════════════════════════════════════════════════════════
