@@ -67,3 +67,5 @@ agendasim/
 ## Direitos autorais
 
 Copyright © 2026 Sergio Ricardo Pordeus Pereira. Todos os direitos reservados. Este é um projeto piloto protegido pela Lei nº 9.609/1998 (Lei do Software); o acesso público ao repositório é apenas para demonstração e avaliação, sem licença de uso, cópia ou exploração. Veja o arquivo [LICENSE](LICENSE).
+
+Imagens dos navios: fotos oficiais da Marinha do Brasil sob licença livre, créditos em [docs/creditos-imagens.md](docs/creditos-imagens.md).
