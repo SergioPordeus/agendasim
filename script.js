@@ -4,7 +4,7 @@ const tiposNavios = {
         nome: 'Navio de Guerra',
         opcoes: [
             { id: 'fragata-niteroi', nome: 'Fragata Classe Niterói', imagem: 'images/ships/fragata-niteroi.png' },
-            { id: 'fragata-Greenhalgh', nome: 'Fragata Classe Greenhalgh', imagem: 'images/ships/fragata-Greenhalgh.png' },
+            { id: 'fragata-Greenhalgh', nome: 'Fragata Classe Greenhalgh', imagem: 'images/ships/fragata-greenhalgh.png' },
             { id: 'corveta-barroso', nome: 'Corveta Classe Barroso', imagem: 'images/ships/corveta-barroso.png' },
             { id: 'npaoc-amazonas', nome: 'NPaOc Amazonas', imagem: 'images/ships/npaoc-amazonas.png' }
         ]
@@ -457,6 +457,103 @@ function atualizarPreviewImagem(navioId) {
         previewImg.src = 'images/ships/default-ship.png';
     }
 }
+// Desenha o gráfico tático do cenário no PDF: submarino centralizado,
+// alvos posicionados pela marcação e distância, anéis de distância e rosa dos ventos.
+function desenharGraficoTatico(doc, alvos, rumoSubmarino, yTopo) {
+    const cx = 105;              // centro horizontal da página A4 (mm)
+    const raio = 72;             // raio do gráfico (mm)
+    const cy = yTopo + raio + 8; // centro vertical do gráfico
+    const azulMarinha = [5, 15, 65];
+    const amareloOuro = [250, 185, 50];
+    const verdeBrasil = [7, 149, 81];
+
+    doc.setFontSize(14);
+    doc.setTextColor(0, 0, 0);
+    doc.text('Gráfico Tático do Cenário', 20, yTopo);
+
+    // Fundo do gráfico
+    doc.setFillColor(232, 236, 245);
+    doc.setDrawColor(...azulMarinha);
+    doc.setLineWidth(0.6);
+    doc.circle(cx, cy, raio, 'FD');
+
+    // Escala: maior distância entre os alvos ocupa 88% do raio
+    const distMax = Math.max(...alvos.map(a => parseFloat(a.distancia) || 0), 1000);
+    const escala = (raio * 0.88) / distMax;
+
+    // Anéis de distância (4 anéis) com rótulo em jardas
+    doc.setLineWidth(0.2);
+    doc.setDrawColor(120, 130, 160);
+    doc.setFontSize(7);
+    doc.setTextColor(80, 90, 120);
+    for (let i = 1; i <= 4; i++) {
+        const r = raio * i / 4;
+        doc.circle(cx, cy, r, 'S');
+        const jardas = Math.round((r / escala) / 500) * 500;
+        doc.text(`${jardas} jd`, cx + 2, cy - r + 3);
+    }
+
+    // Linhas de marcação a cada 30 graus
+    for (let g = 0; g < 360; g += 30) {
+        const rad = g * Math.PI / 180;
+        doc.line(cx, cy, cx + raio * Math.sin(rad), cy - raio * Math.cos(rad));
+    }
+
+    // Rosa dos ventos
+    doc.setFontSize(10);
+    doc.setTextColor(...azulMarinha);
+    doc.text('N', cx, cy - raio - 3, { align: 'center' });
+    doc.text('S', cx, cy + raio + 6, { align: 'center' });
+    doc.text('L', cx + raio + 4, cy + 1.5, { align: 'center' });
+    doc.text('O', cx - raio - 4, cy + 1.5, { align: 'center' });
+
+    // Alvos: linha tracejada do submarino, marcador numerado e rótulo
+    alvos.forEach((alvo, index) => {
+        const marc = parseFloat(alvo.marcacao) || 0;
+        const dist = parseFloat(alvo.distancia) || 0;
+        const rad = marc * Math.PI / 180;
+        const x = cx + dist * escala * Math.sin(rad);
+        const y = cy - dist * escala * Math.cos(rad);
+
+        doc.setDrawColor(150, 160, 190);
+        doc.setLineWidth(0.25);
+        doc.setLineDashPattern([1.5, 1.5], 0);
+        doc.line(cx, cy, x, y);
+        doc.setLineDashPattern([], 0);
+
+        doc.setFillColor(...amareloOuro);
+        doc.setDrawColor(...azulMarinha);
+        doc.setLineWidth(0.4);
+        doc.circle(x, y, 4.2, 'FD');
+        doc.setFontSize(9);
+        doc.setTextColor(...azulMarinha);
+        doc.text(String(index + 1), x, y + 1.2, { align: 'center' });
+
+        doc.setFontSize(7.5);
+        doc.setTextColor(0, 0, 0);
+        const rotulo = `${index + 1}. ${alvo.nome} - ${alvo.marcacao}° / ${alvo.distancia} jd`;
+        const alinharDireita = x > cx + 10;
+        doc.text(rotulo, alinharDireita ? x - 6 : x + 6, y + 1, { align: alinharDireita ? 'right' : 'left' });
+    });
+
+    // Submarino centralizado, seta orientada pelo rumo
+    const rumo = parseFloat(rumoSubmarino) || 0;
+    const rr = rumo * Math.PI / 180;
+    const ponta = [cx + 9 * Math.sin(rr), cy - 9 * Math.cos(rr)];
+    const baseEsq = [cx + 6 * Math.sin(rr + 2.5), cy - 6 * Math.cos(rr + 2.5)];
+    const baseDir = [cx + 6 * Math.sin(rr - 2.5), cy - 6 * Math.cos(rr - 2.5)];
+    doc.setFillColor(...verdeBrasil);
+    doc.setDrawColor(...azulMarinha);
+    doc.setLineWidth(0.4);
+    doc.triangle(ponta[0], ponta[1], baseEsq[0], baseEsq[1], baseDir[0], baseDir[1], 'FD');
+    doc.setFontSize(8);
+    doc.setTextColor(...azulMarinha);
+    doc.text(`Submarino - rumo ${rumo}°`, cx, cy + 13, { align: 'center' });
+
+    doc.setTextColor(0, 0, 0);
+    return cy + raio + 12;
+}
+
 // Função para gerar e baixar o PDF do formulário
 function baixarFormulario() {
     const { jsPDF } = window.jspdf;
@@ -559,6 +656,13 @@ function baixarFormulario() {
         doc.setFontSize(10);
         const lines = doc.splitTextToSize(observacoes, 170);
         doc.text(lines, 20, y);
+    }
+
+    // Gráfico tático do cenário (submarino centralizado, alvos de perto)
+    if (alvosSelecionados.length > 0) {
+        doc.addPage();
+        const rumoSubmarino = document.getElementById('sub-rumo')?.value || 0;
+        desenharGraficoTatico(doc, alvosSelecionados, rumoSubmarino, 20);
     }
 
     // Salvar PDF
