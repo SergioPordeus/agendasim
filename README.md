@@ -4,6 +4,13 @@ Sistema web para agendar treinamentos nos simuladores de submarinos da Marinha d
 
 Projeto piloto desenvolvido a partir da experiência prática no Departamento de Treinadores e Simuladores do CIAMA, em Itaguaí (RJ), onde o agendamento e a montagem do cenário eram feitos de forma manual.
 
+## Demonstração ao vivo
+
+- **AWS S3 (us-east-2):** http://agendasim-sergio-lab-2026.s3-website.us-east-2.amazonaws.com
+- **GitHub Pages:** https://sergiopordeus.github.io/agendasim/
+
+A demonstração usa apenas dados fictícios. Quem testar pode deixar nome, e-mail e sugestões pelo botão **"Deixar feedback"** na página.
+
 ## O problema
 
 Para cada treinamento no simulador, era preciso registrar quem vai treinar, em qual simulador, em que data e horário, e ainda descrever o cenário do exercício: posição inicial do submarino, navios-alvo, rumos, distâncias e condições ambientais. Sem uma ferramenta, essas informações ficavam espalhadas e a configuração do cenário dependia de descrições em texto, difíceis de visualizar.
